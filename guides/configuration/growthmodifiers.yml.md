@@ -150,9 +150,12 @@ BiomeGroupName1:
 
 ### Default
 
-The default configuration applies to all biomes listed under `Biome` and if no specific biome group configuration is set.
+The `Default` modifiers apply to:
 
-If your `Biome` list consists only of the keyword `ALL`, the `Default` section applies to all possible biomes.
+* every biome in the `Biome` list, even if it is also part of one of the plant's `BiomeGroups`
+* every `BiomeGroup` without its own modifier section
+
+If the `Biome` list only contains the keyword `ALL`, the `Default` modifiers also apply to every biome that is not part of the plant's `BiomeGroups`.
 
 ```yaml
 Default:
@@ -169,10 +172,6 @@ Default:
 {% hint style="success" %}
 To use non-vanilla biomes, reference them by their correct namespace. \
 For example, for a biome from the Terralith Datapack, use `terralith:moonlight_valley`
-{% endhint %}
-
-{% hint style="warning" %}
-The `Default` section also serves as the fallback configuration for any `BiomeGroups` not covered by a dedicated section.
 {% endhint %}
 
 ***
@@ -285,16 +284,17 @@ The `Default` section also serves as the fallback configuration for any `BiomeGr
 {% code title="Example 3" %}
 ```yaml
 MELON:
-  Groups:
-    - DesertBiomes
-    - ForestBiomes
-    
-  DesertBiomes: # Applies to all biomes in the DesertBiomes group.
-    GrowthRate: 50  # Slower growth in desert biomes.
-    UVLightGrowthRate: 75  # Slightly faster growth under UV light in deserts.
-    NaturalDeathChance: 10  # Higher natural death chance in deserts.
-    UVLightDeathChance: 5  # Lower death chance under UV light in deserts.
-  
+  BiomeGroup:
+    Groups:
+      - DesertBiomes
+      - ForestBiomes
+
+    DesertBiomes: # Applies to all biomes in the DesertBiomes group.
+      GrowthRate: 50  # Slower growth in desert biomes.
+      UVLightGrowthRate: 75  # Slightly faster growth under UV light in deserts.
+      NaturalDeathChance: 10  # Higher natural death chance in deserts.
+      UVLightDeathChance: 5  # Lower death chance under UV light in deserts.
+
   Default: # Default section applies to the PLAINS, SWAMP and all ForestBiomes biomes.
     GrowthRate: 100  # Default growth rate matches vanilla behavior.
     UVLightGrowthRate: 100  # Default UV light growth rate matches vanilla behavior.
@@ -326,7 +326,7 @@ DesertBiomes:
 
 {% code title="BiomeGroups.yml" %}
 ```yaml
-DesertBiomes:
+ForestBiomes:
   - FOREST
   - FLOWER_FOREST
   - DARK_FOREST
@@ -343,18 +343,41 @@ DesertBiomes:
 
 ### Order of valid Biome Checking
 
-When determining which `BiomeGroup` a specific biome belongs to during a growth event, the system checks the order of appearance in the `BiomeGroups.yml` configuration file.&#x20;
+During a growth event, the plugin decides which modifiers apply to a plant by checking the biome from the most specific to the most general rule:
 
-If a biome is assigned to multiple `BiomeGroups`, only its <mark style="color:red;">**first appearance**</mark> in the file is considered valid. Subsequent appearances of the same biome in other `BiomeGroups` are ignored during this decision-making process.
+1. **Biome in the `Default` → `Biome` list:** the `Default` modifiers apply.
+2. **Biome in one of the plant's `Groups`:** the first matching group from top to bottom applies. Without its own modifier section, the `Default` modifiers apply.
+3. **`Biome` list is `ALL`:** the `Default` modifiers apply.
+4. **Otherwise:** the biome is invalid for this plant.
 
-This means the order in which biomes are listed within `BiomeGroups.yml` is critical.&#x20;
+{% hint style="info" %}
+The order of the groups in the plant's `Groups` list matters, not the order in `BiomeGroups.yml`.
+{% endhint %}
 
-For example, if the `DESERT` biome is listed first under the `DesertBiomes` group and later under `AridBiomes`, the system will recognize it only as part of `DesertBiomes` for that plant. The `AridBiomes` assignment would be ignored during growth calculations.
+For example, if the `DESERT` biome is part of both `DesertBiomes` and `AridBiomes`, and a plant lists `DesertBiomes` before `AridBiomes` in its `Groups` list, the `DesertBiomes` modifiers are applied for that plant. A plant that lists `AridBiomes` first receives the `AridBiomes` modifiers in the desert.
 
-To avoid conflicts or unintended behavior, you should ensure that:
+This makes it easy to give a plant a preferred biome inside a larger group. Cherry trees, for example, are part of the `Temperate` group, but `CHERRY_GROVE` is listed in their `Default` section and therefore uses the `Default` modifiers:
 
-1. Each biome is assigned to only one `BiomeGroup`.
-2. If assigning a biome to multiple groups is unavoidable, carefully order the groups in `BiomeGroups.yml` based on priority, keeping the **first appearance rule** in mind.
+{% code title="GrowthModifiers.yml" %}
+```yaml
+CHERRY_SAPLING:
+  BiomeGroup:
+    Groups:
+      - Temperate
+    Temperate: # CHERRY_GROVE is part of this group, but listed below
+      GrowthRate: 20
+      UVLightGrowthRate: 10
+      NaturalDeathChance: 10
+      UVLightDeathChance: 15
+  Default: # Applies to CHERRY_GROVE
+    GrowthRate: 100
+    UVLightGrowthRate: 85
+    NaturalDeathChance: 5
+    UVLightDeathChance: 15
+    Biome:
+      - CHERRY_GROVE
+```
+{% endcode %}
 
 ### Growth Modifier Selection
 
