@@ -22,7 +22,7 @@ I will investigate the occurring problem and try to fix it as soon as possible.
 
 ## Overview
 
-_**Realistic Plant Growth**_ is a powerful Spigot/Paper plugin that brings a new level of realism to the Minecraft flora, allowing you to fine-tune growth parameters on a per-biome basis.
+_**Realistic Plant Growth**_ is a powerful Paper plugin that brings a new level of realism to the Minecraft flora, allowing you to fine-tune growth parameters on a per-biome basis.
 
 
 

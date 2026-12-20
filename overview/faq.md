@@ -65,7 +65,7 @@ If an issue arises:
 
 <summary>What Versions of Minecraft Are Supported?</summary>
 
-Realistic Plant Growth currently supports Minecraft versions from **1.20.1 and above**
+Realistic Plant Growth currently supports Minecraft **26.4** on **Paper** and Paper forks (e.g. Purpur). Since version `0.9.8-BETA`, Spigot is no longer supported.
 
 However, please note our Beta Support Policy: \
 Version `0.9.0-BETA` is the final beta release that will support older versions of Minecraft. From this point on, during the beta phase and beyond, the plugin will **only support the latest Minecraft version**. \
@@ -79,7 +79,7 @@ If you’re using an older Minecraft version, `0.9.0-BETA` will be the last comp
 
 <summary>What Java version do I need?</summary>
 
-You need at least **Java 21** for this plugin.
+You need at least **Java 25** for this plugin.
 
 </details>
 

@@ -286,7 +286,7 @@ Enable the use of UV-Light Blocks.
 * `VERDANT_FROGLIGHT`
 
 List of blocks that can function as UV-Light sources.\
-Use the official [MATERIAL\_NAMES](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) to add items to this list.
+Use the official [MATERIAL\_NAMES](https://jd.papermc.io/paper/org/bukkit/Material.html) to add items to this list.
 
 {% hint style="info" %}
 **Hint:** `uv_blocks` don't need to emit light, but when they do, you don't require an additional light source.
@@ -311,7 +311,7 @@ Determines whether a plant requires all UV-Light Blocks listed above to grow.
 
 Radius around a UV-Light block that affects growth.\
 Higher values consume more server resources and may lead to server lag. _(Maximum 15 blocks)_\
-Use the official [MATERIAL\_NAMES](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) to add items to this list.
+Use the official [MATERIAL\_NAMES](https://jd.papermc.io/paper/org/bukkit/Material.html) to add items to this list.
 
 ### grow\_in\_dark
 
@@ -323,7 +323,7 @@ Use the official [MATERIAL\_NAMES](https://hub.spigotmc.org/javadocs/spigot/org/
 * `COCOA`
 
 List of plants that grow without requiring natural sky light, allowing growth in artificial light sources like torches and lanterns _(not the same as UV-Light)_.\
-Use the official [MATERIAL\_NAMES](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) to add items to this list.
+Use the official [MATERIAL\_NAMES](https://jd.papermc.io/paper/org/bukkit/Material.html) to add items to this list.
 
 ***
 
@@ -341,12 +341,12 @@ Configure played sounds or particle effects used by this plugin.
 * sound: `BLOCK_CROP_BREAK` - The sound played when a plant dies.
 * volume: `0.5` - Adjust the volume _(0.0 to 1.0)_.
 * pitch: `0.5` - Adjust the pitch _(0.5 to 2.0, 1.0 is normal pitch)_.
-* effect: `SMOKE` - The particle effect played when a plant dies.
+* effect: `SMOKE_SHOOT` - The particle effect played when a plant dies.
 * data: `1` - Adjust effect data if applicable.
 
 Available sounds and effects:\
-Sound: [https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html)\
-Particle Effects: [https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Effect.html](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Effect.html)
+Sound: [https://jd.papermc.io/paper/org/bukkit/Sound.html](https://jd.papermc.io/paper/org/bukkit/Sound.html) (e.g. `BLOCK_CROP_BREAK` or `minecraft:block.crop.break`)\
+Particle Effects: [https://jd.papermc.io/paper/org/bukkit/Effect.html](https://jd.papermc.io/paper/org/bukkit/Effect.html)
 
 ***
 

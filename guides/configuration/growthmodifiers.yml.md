@@ -71,7 +71,7 @@ Below are the key sections and parameters you need to understand.
 
 The material name of the plant you are configuring. \
 The specified growth modifiers will be applied to this plant. \
-Ensure the material name matches a Minecraft [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) name (e.g., BAMBOO, CACTUS).
+Ensure the material name matches a Minecraft [Material](https://jd.papermc.io/paper/org/bukkit/Material.html) name (e.g., BAMBOO, CACTUS).
 
 ```yaml
 PLANT_NAME:
@@ -81,7 +81,7 @@ PLANT_NAME:
 ```
 
 {% hint style="info" %}
-For now, only official Minecraft material names listed [>here<](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) are supported. \
+For now, only official Minecraft material names listed [>here<](https://jd.papermc.io/paper/org/bukkit/Material.html) are supported. \
 In future updates, this will be expanded to include an API that supports custom plant materials.
 {% endhint %}
 
